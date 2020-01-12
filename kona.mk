@@ -266,6 +266,7 @@ TARGET_SUPPORTS_OMX_SERVICE := false
 
 # Overlays
 PRODUCT_PACKAGES += \
+    BlackThemeOverlayCommon \
     CarrierConfigOverlayCommon \
     FrameworkResOverlayCommon \
     LineageSDKOverlayCommon \
