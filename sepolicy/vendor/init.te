@@ -9,3 +9,5 @@ allow init vendor_sysfs_battery_bypass:file { getattr setattr };
 
 # Let system init unmount the SPU partition during shutdown.
 allow init vendor_spunvm_file:filesystem unmount;
+
+allow init adsprpcd_file:file mounton;
