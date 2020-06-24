@@ -102,4 +102,9 @@
     <string name="charge_bypass_temp_too_high">battery temperature is too high (%1$.1f °C)</string>
     <string name="charge_bypass_level_too_low">battery level is too low (%1$d%%)</string>
     <string name="charge_bypass_temp_unavailable">battery temperature is unavailable</string>
+
+    <!-- Clear speaker -->
+    <string name="clear_speaker_title">Clear speaker</string>
+    <string name="clear_speaker_summary">Play a 30-second audio to clear the speaker</string>
+    <string name="clear_speaker_description">Run this feature once or twice if you find that your speaker is lightly blocked by dust. Set media volume to maximum.\n\nIf the speaker is blocked heavily, run this feature 2-5 times while shaking your device with the speaker facing downwards.</string>
 </resources>
