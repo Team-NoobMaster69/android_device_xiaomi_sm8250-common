@@ -1,4 +1,5 @@
 # Audio
+ro.audio.usb.period_us                                                                              u:object_r:vendor_default_prop:s0
 vendor.audio.offload.                                                                               u:object_r:vendor_audio_prop:s0
 vendor.audio.soundtrigger.debug.urser_id                                                            u:object_r:vendor_audio_prop:s0
 vendor.audio_hal.in_period_size                                                                     u:object_r:vendor_audio_prop:s0
