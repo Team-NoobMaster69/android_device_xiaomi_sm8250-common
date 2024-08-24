@@ -1,3 +1,6 @@
+# mdm helper
+persist.vendor.mdm_helper.fail_action=retry
+
 # Radio
 persist.radio.multisim.config=dsds
 persist.rcs.supported=0
