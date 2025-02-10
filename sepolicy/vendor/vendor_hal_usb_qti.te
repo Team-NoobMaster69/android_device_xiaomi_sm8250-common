@@ -1,0 +1,2 @@
+# Allow the USB HAL to access udc sysfs nodes
+allow vendor_hal_usb_qti sysfs_udc:dir search;
