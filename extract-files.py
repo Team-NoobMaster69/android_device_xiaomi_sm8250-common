@@ -33,6 +33,9 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('futex: 1'),
     'vendor/etc/seccomp_policy/codec2.vendor.ext-arm.policy': blob_fixup()
         .regex_replace(r'(?m)^(?:_llseek|getdents64): 1\n', ''),
+    'vendor/etc/seccomp_policy/imsrtp.policy': blob_fixup()
+        .regex_replace('socket: 1\n', '')
+        .regex_replace('\nsigreturn: 1', ''),
     'vendor/lib64/libril-qc-hal-qmi.so': blob_fixup()
         .binary_regex_replace(b'ro.product.vendor.device', b'ro.vendor.radio.midevice'),
     'vendor/lib64/libwvhidl.so': blob_fixup()
