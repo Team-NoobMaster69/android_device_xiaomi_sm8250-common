@@ -24,7 +24,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.os.UserHandle;
 import android.provider.MediaStore;
-import android.telecom.DefaultDialerManager;
+import android.telecom.TelecomManager;
 
 import androidx.preference.PreferenceManager;
 
@@ -287,14 +287,18 @@ public final class ThermalUtils {
 
         if (AppUtils.isBrowserApp(mContext, packageName, UserHandle.myUserId())) {
             return STATE_BROWSER;
-        } else if (packageName.equals(
-                DefaultDialerManager.getDefaultDialerApplication(mContext))) {
+        } else if (isDefaultDialer(packageName)) {
             return STATE_DIALER;
         } else if (isCameraApp(packageName)) {
             return STATE_CAMERA;
         } else {
             return STATE_DEFAULT;
         }
+    }
+
+    private boolean isDefaultDialer(String packageName) {
+        final TelecomManager telecom = mContext.getSystemService(TelecomManager.class);
+        return telecom != null && packageName.equals(telecom.getDefaultDialerPackage());
     }
 
     private boolean isCameraApp(String packageName) {
