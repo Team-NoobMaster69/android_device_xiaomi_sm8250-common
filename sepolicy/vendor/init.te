@@ -6,3 +6,6 @@ allow init sysfs_battery_supply:file rw_file_perms;
 
 # Set permissions on the battery bypass control.
 allow init vendor_sysfs_battery_bypass:file { getattr setattr };
+
+# Let system init unmount the SPU partition during shutdown.
+allow init vendor_spunvm_file:filesystem unmount;
