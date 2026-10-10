@@ -329,7 +329,6 @@ PRODUCT_PACKAGES += \
     fstab.qcom.vendor_ramdisk
 
 PRODUCT_PACKAGES += \
-    init.class_main.sh \
     init.mdm.sh \
     init.mi.btmac.sh \
     init.qcom.early_boot.sh \
