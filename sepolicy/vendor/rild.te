@@ -1,3 +1,6 @@
 # Allow rild to set IMEI props
 set_prop(rild, vendor_deviceid_prop)
 set_prop(rild, vendor_ssr_prop)
+
+# Ignore queries for generic system properties that trigger Treble neverallows
+dontaudit rild default_prop:file read;
