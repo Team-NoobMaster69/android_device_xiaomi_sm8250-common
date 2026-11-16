@@ -78,4 +78,12 @@
     <string name="thermal_search_hint">Search apps</string>
     <string name="thermal_search_hint_short">Search\u2026</string>
     <string name="thermal_profile_footer">The selected profile is applied automatically while the app is in use.</string>
+
+    <!-- Charging modes -->
+    <string name="charging_mode_title">Charging</string>
+    <string name="charging_mode_category_title">Charging speed</string>
+    <string name="charging_mode_profile_title">Charging mode</string>
+    <string name="charging_mode_profile_summary">Limit how fast the phone charges</string>
+    <string name="charging_mode_unsupported">Charging control is not supported on this device</string>
+    <string name="charging_mode_error">Could not change the charging mode</string>
 </resources>

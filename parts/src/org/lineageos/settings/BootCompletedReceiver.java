@@ -22,6 +22,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 
+import org.lineageos.settings.charging.ChargingModeUtils;
 import org.lineageos.settings.popupcamera.PopupCameraUtils;
 import org.lineageos.settings.refreshrate.RefreshRateUtils;
 import org.lineageos.settings.thermal.ThermalUtils;
@@ -37,5 +38,6 @@ public class BootCompletedReceiver extends BroadcastReceiver {
         PopupCameraUtils.checkPopupCameraService(context);
         RefreshRateUtils.initDefaults(context);
         ThermalUtils.startService(context);
+        new ChargingModeUtils(context).restore();
     }
 }

@@ -1,0 +1,3 @@
+# Charging controls of XiaomiParts
+allow devicesettings_charging vendor_sysfs_battery_supply:dir search;
+allow devicesettings_charging vendor_sysfs_battery_supply:file rw_file_perms;

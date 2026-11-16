@@ -44,4 +44,12 @@
     <string name="thermal_search_hint">Pesquisar apps</string>
     <string name="thermal_search_hint_short">Pesquisar\u2026</string>
     <string name="thermal_profile_footer">O perfil selecionado é aplicado automaticamente enquanto o app está em uso.</string>
+
+    <!-- Charging modes -->
+    <string name="charging_mode_title">Carregamento</string>
+    <string name="charging_mode_category_title">Velocidade de carga</string>
+    <string name="charging_mode_profile_title">Modo de carga</string>
+    <string name="charging_mode_profile_summary">Limite a velocidade de carga do aparelho</string>
+    <string name="charging_mode_unsupported">O controle de carga não é compatível com este dispositivo</string>
+    <string name="charging_mode_error">Não foi possível alterar o modo de carga</string>
 </resources>

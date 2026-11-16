@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Charging modes -->
+    <string-array name="charging_mode_entries">
+        <item>Lento (~10 W)</item>
+        <item>Médio (~18 W)</item>
+        <item>Velocidade total</item>
+    </string-array>
+</resources>
