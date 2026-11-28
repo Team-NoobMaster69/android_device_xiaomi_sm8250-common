@@ -68,4 +68,9 @@
     <string name="charge_bypass_temp_too_high">a temperatura da bateria está muito alta (%1$.1f °C)</string>
     <string name="charge_bypass_level_too_low">o nível da bateria está muito baixo (%1$d%%)</string>
     <string name="charge_bypass_temp_unavailable">a temperatura da bateria está indisponível</string>
+
+    <!-- Limpar alto-falante -->
+    <string name="clear_speaker_title">Limpar alto-falante</string>
+    <string name="clear_speaker_summary">Reproduzir um tom de limpeza por 30 segundos</string>
+    <string name="clear_speaker_description">Reproduza o tom de limpeza com o alto-falante voltado para baixo. Se a poeira persistir, repita algumas vezes enquanto move o celular suavemente.\n\nDesconecte os fones de ouvido antes de começar.</string>
 </resources>
