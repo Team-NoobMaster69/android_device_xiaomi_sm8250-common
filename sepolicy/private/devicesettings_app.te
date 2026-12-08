@@ -36,3 +36,6 @@ r_dir_file(devicesettings_app, sysfs_thermal)
 
 # Allow access to the charging controls through vendor policy.
 typeattribute devicesettings_app devicesettings_charging;
+
+# Allow access to the alioth battery bypass control through vendor policy.
+typeattribute devicesettings_app devicesettings_battery_bypass;
