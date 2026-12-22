@@ -14,12 +14,19 @@
      See the License for the specific language governing permissions and
      limitations under the License.
 -->
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Black theme -->
     <string name="black_theme_title">Black background</string>
     <string name="black_theme_summary">Pure black in dark mode</string>
     <string name="black_theme_switch_title">Use black background</string>
     <string name="black_theme_switch_summary">Use an absolute black background when dark mode is on</string>
+
+    <!-- Refresh rate -->
+    <string name="refresh_rate_title">Screen refresh rate</string>
+    <string name="refresh_rate_summary">Set the minimum and maximum refresh rate</string>
+    <string name="min_refresh_rate_title">Minimum refresh rate</string>
+    <string name="peak_refresh_rate_title">Maximum refresh rate</string>
+    <string name="refresh_rate_value"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
 
     <!-- Popup camera settings -->
     <string name="popup_led_title">Camera LED</string>

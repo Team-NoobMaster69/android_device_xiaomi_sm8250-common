@@ -3,10 +3,17 @@
      SPDX-FileCopyrightText: The LineageOS Project
      SPDX-License-Identifier: Apache-2.0
 -->
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <!-- Black theme -->
     <string name="black_theme_title">Fundo preto</string>
     <string name="black_theme_summary">Preto puro no modo escuro</string>
     <string name="black_theme_switch_title">Usar fundo preto</string>
     <string name="black_theme_switch_summary">Usa fundo totalmente preto quando o modo escuro está ativado</string>
+
+    <!-- Refresh rate -->
+    <string name="refresh_rate_title">Taxa de atualização da tela</string>
+    <string name="refresh_rate_summary">Definir as taxas mínima e máxima</string>
+    <string name="min_refresh_rate_title">Taxa de atualização mínima</string>
+    <string name="peak_refresh_rate_title">Taxa de atualização máxima</string>
+    <string name="refresh_rate_value"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
 </resources>
