@@ -49,7 +49,12 @@
     <string name="charging_mode_title">Carregamento</string>
     <string name="charging_mode_category_title">Velocidade de carga</string>
     <string name="charging_mode_profile_title">Modo de carga</string>
-    <string name="charging_mode_profile_summary">Limite a velocidade de carga do aparelho</string>
+    <string name="charging_mode_profile_summary">Velocidade e limite de carga</string>
     <string name="charging_mode_unsupported">O controle de carga não é compatível com este dispositivo</string>
     <string name="charging_mode_error">Não foi possível alterar o modo de carga</string>
+
+    <!-- Charge limit -->
+    <string name="charge_limit_category_title">Proteção da bateria</string>
+    <string name="charge_limit_title">Limite de carga</string>
+    <string name="charge_limit_info">A carga pausa no nível escolhido e volta quando a bateria cai 3% abaixo dele. Não funciona com o aparelho desligado.</string>
 </resources>

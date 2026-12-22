@@ -10,4 +10,15 @@
         <item>Médio (~18 W)</item>
         <item>Velocidade total</item>
     </string-array>
+
+    <!-- Charge limit -->
+    <string-array name="charge_limit_entries">
+        <item>Desativado</item>
+        <item>70%</item>
+        <item>75%</item>
+        <item>80%</item>
+        <item>85%</item>
+        <item>90%</item>
+        <item>95%</item>
+    </string-array>
 </resources>

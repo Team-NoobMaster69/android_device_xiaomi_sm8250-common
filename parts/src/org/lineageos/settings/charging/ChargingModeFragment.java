@@ -35,6 +35,7 @@ public class ChargingModeFragment extends SettingsBasePreferenceFragment
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
         addPreferencesFromResource(R.xml.charging_modes);
+        initChargeLimit();
 
         mChargingModeUtils = new ChargingModeUtils(requireContext());
         mChargingMode = findPreference(ChargingModeUtils.KEY_PROFILE);
@@ -51,6 +52,22 @@ public class ChargingModeFragment extends SettingsBasePreferenceFragment
 
         mChargingMode.setValue(mChargingModeUtils.getProfile());
         mChargingMode.setOnPreferenceChangeListener(this);
+    }
+
+    private void initChargeLimit() {
+        final ListPreference chargeLimit = findPreference(ChargeLimitUtils.KEY_LIMIT);
+        if (!ChargeLimitUtils.isSupported()) {
+            chargeLimit.setEnabled(false);
+            chargeLimit.setSummary(R.string.charging_mode_unsupported);
+            return;
+        }
+
+        chargeLimit.setOnPreferenceChangeListener((preference, newValue) -> {
+            // Store the value here, as the service reads it right away.
+            chargeLimit.setValue((String) newValue);
+            ChargeLimitUtils.updateService(requireContext());
+            return false;
+        });
     }
 
     @Override

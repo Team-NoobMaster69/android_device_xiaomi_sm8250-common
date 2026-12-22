@@ -63,6 +63,10 @@ on boot
     chmod 0660 /sys/class/qcom-battery/restrict_cur
     chown system system /sys/class/qcom-battery/restrict_cur
 
+    # Charge limit (XiaomiParts)
+    chmod 0660 /sys/class/power_supply/battery/battery_input_suspend
+    chown system system /sys/class/power_supply/battery/battery_input_suspend
+
 # NFC
 service qti_esepowermanager_service_1_1 /vendor/bin/hw/vendor.qti.esepowermanager@1.1-service
     override

@@ -241,6 +241,10 @@
                 android:resource="@string/charging_mode_profile_summary" />
         </activity>
 
+        <service
+            android:name=".charging.ChargeLimitService"
+            android:exported="false" />
+
     </application>
 
 </manifest>
