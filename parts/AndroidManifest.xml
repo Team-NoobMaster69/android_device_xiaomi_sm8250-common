@@ -27,6 +27,7 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
 
     <application
+        android:name=".PartsApplication"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/device_settings_app_name"
         android:persistent="true"
@@ -50,6 +51,29 @@
             android:name=".thermal.ThermalService"
             android:exported="true"
             android:permission="ThermalService" />
+
+        <activity
+            android:name=".blacktheme.BlackThemeSettingsActivity"
+            android:exported="false"
+            android:label="@string/black_theme_title">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <!-- Place it next to the dark theme preference -->
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="category_key_appearance" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="1" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/black_theme_summary" />
+        </activity>
 
         <activity
             android:name=".popupcamera.PopupCameraSettingsActivity"

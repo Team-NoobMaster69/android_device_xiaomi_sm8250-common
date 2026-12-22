@@ -15,6 +15,12 @@
      limitations under the License.
 -->
 <resources>
+    <!-- Black theme -->
+    <string name="black_theme_title">Black background</string>
+    <string name="black_theme_summary">Pure black in dark mode</string>
+    <string name="black_theme_switch_title">Use black background</string>
+    <string name="black_theme_switch_summary">Use an absolute black background when dark mode is on</string>
+
     <!-- Popup camera settings -->
     <string name="popup_led_title">Camera LED</string>
     <string name="popup_led_summary">Show LED light when the front camera appears and retracts</string>

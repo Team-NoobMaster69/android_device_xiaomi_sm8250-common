@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Black theme -->
+    <string name="black_theme_title">Fundo preto</string>
+    <string name="black_theme_summary">Preto puro no modo escuro</string>
+    <string name="black_theme_switch_title">Usar fundo preto</string>
+    <string name="black_theme_switch_summary">Usa fundo totalmente preto quando o modo escuro está ativado</string>
+</resources>

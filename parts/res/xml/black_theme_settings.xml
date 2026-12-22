@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <SwitchPreferenceCompat
+        android:key="black_theme"
+        android:persistent="false"
+        android:summary="@string/black_theme_switch_summary"
+        android:title="@string/black_theme_switch_title" />
+
+</PreferenceScreen>

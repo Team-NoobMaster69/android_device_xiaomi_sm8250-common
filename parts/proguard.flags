@@ -1,3 +1,6 @@
+-keep class org.lineageos.settings.blacktheme.* {
+  *;
+}
 -keep class org.lineageos.settings.popupcamera.* {
   *;
 }
