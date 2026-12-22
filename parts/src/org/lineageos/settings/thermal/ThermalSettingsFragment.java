@@ -37,9 +37,11 @@ import com.android.settingslib.applications.ApplicationsState;
 import org.lineageos.settings.R;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 public class ThermalSettingsFragment extends Fragment
@@ -84,6 +86,7 @@ public class ThermalSettingsFragment extends Fragment
         super.onResume();
         requireActivity().setTitle(R.string.thermal_title);
         // The profile may have changed while the per-app screen was open.
+        mAllPackagesAdapter.clearAutoStates();
         mAllPackagesAdapter.notifyDataSetChanged();
         rebuild();
     }
@@ -91,6 +94,7 @@ public class ThermalSettingsFragment extends Fragment
     @Override
     public void onPackageListChanged() {
         mActivityFilter.updateLauncherInfoList();
+        mAllPackagesAdapter.clearAutoStates();
         rebuild();
     }
 
@@ -151,6 +155,7 @@ public class ThermalSettingsFragment extends Fragment
 
         private List<ApplicationsState.AppEntry> mAllEntries = new ArrayList<>();
         private List<ApplicationsState.AppEntry> mEntries = new ArrayList<>();
+        private final Map<String, Integer> mAutoStates = new HashMap<>();
         private String mQuery = "";
 
         @Override
@@ -172,8 +177,16 @@ public class ThermalSettingsFragment extends Fragment
             holder.title.setText(entry.label);
             mApplicationsState.ensureIcon(entry);
             holder.icon.setImageDrawable(entry.icon);
-            int packageState = mThermalUtils.getStateForPackage(entry.info.packageName);
-            holder.profile.setText(ThermalUtils.getProfileNameRes(packageState));
+            final String packageName = entry.info.packageName;
+            final int packageState = mThermalUtils.getSelectedStateForPackage(packageName);
+            if (packageState == ThermalUtils.STATE_AUTO) {
+                final int autoState = mAutoStates.computeIfAbsent(packageName,
+                        mThermalUtils::getDefaultStateForPackage);
+                holder.profile.setText(getString(R.string.thermal_auto_profile,
+                        getString(ThermalUtils.getProfileNameRes(autoState))));
+            } else {
+                holder.profile.setText(ThermalUtils.getProfileNameRes(packageState));
+            }
 
             final int count = getItemCount();
             if (count == 1) {
@@ -200,6 +213,10 @@ public class ThermalSettingsFragment extends Fragment
         private void setEntries(List<ApplicationsState.AppEntry> entries) {
             mAllEntries = entries;
             applyFilter();
+        }
+
+        private void clearAutoStates() {
+            mAutoStates.clear();
         }
 
         private void setQuery(String query) {

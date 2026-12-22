@@ -39,6 +39,7 @@ import java.util.Set;
 
 public final class ThermalUtils {
 
+    protected static final int STATE_AUTO = -1;
     protected static final int STATE_DEFAULT = 0;
     protected static final int STATE_BENCHMARK = 1;
     protected static final int STATE_BROWSER = 2;
@@ -211,9 +212,15 @@ public final class ThermalUtils {
     }
 
     protected int getStateForPackage(String packageName) {
+        final int state = getSelectedStateForPackage(packageName);
+        return state == STATE_AUTO ? getDefaultStateForPackage(packageName) : state;
+    }
+
+    /** Returns the state chosen by the user, or STATE_AUTO if there is none. */
+    protected int getSelectedStateForPackage(String packageName) {
         String value = getValue();
         String[] modes = value.split(":");
-        int state = STATE_DEFAULT;
+        int state = STATE_AUTO;
         if (modes[0].contains(packageName + ",")) {
             state = STATE_BENCHMARK;
         } else if (modes[1].contains(packageName + ",")) {
@@ -232,9 +239,6 @@ public final class ThermalUtils {
             state = STATE_VIDEO;
         } else if (modes[8].contains(packageName + ",")) {
             state = STATE_DEFAULT;
-        } else {
-            // derive a default state based on package name
-            state = getDefaultStateForPackage(packageName);
         }
 
         return state;
@@ -254,7 +258,8 @@ public final class ThermalUtils {
         FileUtils.writeLine(THERMAL_SCONFIG, THERMAL_STATE_MAP.get(state));
     }
 
-    private int getDefaultStateForPackage(String packageName) {
+    /** Derives a state based on package information. */
+    protected int getDefaultStateForPackage(String packageName) {
         if (BENCHMARK_PACKAGES.contains(packageName)) {
             return STATE_BENCHMARK;
         } else if (NAVIGATION_PACKAGES.contains(packageName)) {

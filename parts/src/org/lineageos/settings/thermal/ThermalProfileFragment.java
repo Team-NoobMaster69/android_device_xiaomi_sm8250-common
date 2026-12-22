@@ -44,7 +44,7 @@ public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
     private ThermalUtils mThermalUtils;
     private LayoutPreference mHeader;
     private final SelectorWithWidgetPreference[] mOptions =
-            new SelectorWithWidgetPreference[ThermalUtils.PROFILE_COUNT];
+            new SelectorWithWidgetPreference[ThermalUtils.PROFILE_COUNT + 1];
     private int mCurrentState;
 
     @Override
@@ -54,7 +54,7 @@ public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
         final String label = args.getString(EXTRA_APP_LABEL);
         mAppLabel = TextUtils.isEmpty(label) ? mPackageName : label;
         mThermalUtils = new ThermalUtils(requireContext());
-        mCurrentState = mThermalUtils.getStateForPackage(mPackageName);
+        mCurrentState = mThermalUtils.getSelectedStateForPackage(mPackageName);
 
         final PreferenceScreen screen =
                 getPreferenceManager().createPreferenceScreen(getContext());
@@ -63,12 +63,19 @@ public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
         mHeader.setSelectable(false);
         screen.addPreference(mHeader);
 
-        for (int i = 0; i < ThermalUtils.PROFILE_COUNT; i++) {
-            final int state = i;
+        final int autoState = mThermalUtils.getDefaultStateForPackage(mPackageName);
+        for (int i = 0; i < mOptions.length; i++) {
+            final int state = getStateForOption(i);
             final SelectorWithWidgetPreference pref =
                     new SelectorWithWidgetPreference(getContext());
-            pref.setTitle(ThermalUtils.getProfileNameRes(state));
-            pref.setSummary(ThermalUtils.getProfileDescRes(state));
+            if (state == ThermalUtils.STATE_AUTO) {
+                pref.setTitle(R.string.thermal_auto);
+                pref.setSummary(getString(R.string.thermal_auto_desc,
+                        getString(ThermalUtils.getProfileNameRes(autoState))));
+            } else {
+                pref.setTitle(ThermalUtils.getProfileNameRes(state));
+                pref.setSummary(ThermalUtils.getProfileDescRes(state));
+            }
             pref.setPersistent(false);
             pref.setChecked(state == mCurrentState);
             pref.setOnPreferenceClickListener(p -> {
@@ -76,7 +83,7 @@ public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
                 return true;
             });
             screen.addPreference(pref);
-            mOptions[state] = pref;
+            mOptions[i] = pref;
         }
 
         final FooterPreference footer = new FooterPreference(getContext());
@@ -108,13 +115,18 @@ public class ThermalProfileFragment extends SettingsBasePreferenceFragment {
         getActivity().setTitle(mAppLabel);
     }
 
+    // The automatic option comes first, followed by the profiles.
+    private static int getStateForOption(int option) {
+        return option == 0 ? ThermalUtils.STATE_AUTO : option - 1;
+    }
+
     private void selectProfile(int state) {
         if (state != mCurrentState) {
             mCurrentState = state;
             mThermalUtils.writePackage(mPackageName, state);
         }
         for (int i = 0; i < mOptions.length; i++) {
-            mOptions[i].setChecked(i == mCurrentState);
+            mOptions[i].setChecked(getStateForOption(i) == mCurrentState);
         }
     }
 }

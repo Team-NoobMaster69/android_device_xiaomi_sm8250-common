@@ -20,6 +20,9 @@
     <!-- Perfis térmicos -->
     <string name="thermal_title">Perfis térmicos</string>
     <string name="thermal_summary">Ajuste o perfil térmico de cada app</string>
+    <string name="thermal_auto">Automático</string>
+    <string name="thermal_auto_desc">Escolhe o perfil pelo tipo do app. Detectado: <xliff:g id="profile" example="Jogos">%1$s</xliff:g></string>
+    <string name="thermal_auto_profile">Automático (<xliff:g id="profile" example="Jogos">%1$s</xliff:g>)</string>
     <string name="thermal_default">Sem otimização</string>
     <string name="thermal_benchmark">Desempenho</string>
     <string name="thermal_browser">Navegador</string>
