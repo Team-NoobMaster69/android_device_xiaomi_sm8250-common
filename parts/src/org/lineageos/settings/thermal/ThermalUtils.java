@@ -35,6 +35,7 @@ import org.lineageos.settings.utils.FileUtils;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 public final class ThermalUtils {
 
@@ -83,7 +84,9 @@ public final class ThermalUtils {
         STATE_DIALER, "8",
         STATE_GAMING, "13",
         STATE_NAVIGATION, "19",
-        STATE_STREAMING, "4",
+        // thermal-videochat.conf (4) is not shipped by most devices, and mi_thermald keeps
+        // the previous config when the file is missing, so use thermal-video.conf instead
+        STATE_STREAMING, "21",
         STATE_VIDEO, "21"
     );
 
@@ -99,8 +102,27 @@ public final class ThermalUtils {
 
     private static final String THERMAL_SCONFIG = "/sys/class/thermal/thermal_message/sconfig";
 
-    private static final String GMAPS_PACKAGE = "com.google.android.apps.maps";
-    private static final String GMEET_PACKAGE = "com.google.android.apps.tachyon";
+    private static final Set<String> BENCHMARK_PACKAGES = Set.of(
+        "com.antutu.ABenchMark",
+        "com.futuremark.dmandroid.application",
+        "com.futuremark.pcmark.android.benchmark",
+        "com.glbenchmark.glbenchmark27",
+        "com.primatelabs.geekbench5",
+        "com.primatelabs.geekbench6",
+        "com.texts.throttlebench",
+        "skynet.cputhrottlingtest"
+    );
+    private static final Set<String> NAVIGATION_PACKAGES = Set.of(
+        "com.google.android.apps.maps",
+        "com.google.android.apps.mapslite",
+        "com.waze"
+    );
+    private static final Set<String> VIDEO_CALL_PACKAGES = Set.of(
+        "com.google.android.apps.tachyon",
+        "com.microsoft.teams",
+        "com.skype.raider",
+        "us.zoom.videomeetings"
+    );
 
     private Context mContext;
     private SharedPreferences mSharedPrefs;
@@ -223,16 +245,22 @@ public final class ThermalUtils {
     }
 
     protected void setThermalProfile(String packageName) {
+        // No app has been focused yet
+        if (packageName.isEmpty()) {
+            setDefaultThermalProfile();
+            return;
+        }
         final int state = getStateForPackage(packageName);
         FileUtils.writeLine(THERMAL_SCONFIG, THERMAL_STATE_MAP.get(state));
     }
 
     private int getDefaultStateForPackage(String packageName) {
-        switch (packageName) {
-            case GMAPS_PACKAGE:
-                return STATE_NAVIGATION;
-            case GMEET_PACKAGE:
-                return STATE_STREAMING;
+        if (BENCHMARK_PACKAGES.contains(packageName)) {
+            return STATE_BENCHMARK;
+        } else if (NAVIGATION_PACKAGES.contains(packageName)) {
+            return STATE_NAVIGATION;
+        } else if (VIDEO_CALL_PACKAGES.contains(packageName)) {
+            return STATE_STREAMING;
         }
 
         final PackageManager pm = mContext.getPackageManager();
@@ -254,14 +282,14 @@ public final class ThermalUtils {
 
         if (AppUtils.isBrowserApp(mContext, packageName, UserHandle.myUserId())) {
             return STATE_BROWSER;
-        } else if (DefaultDialerManager.getDefaultDialerApplication(mContext).equals(packageName)) {
+        } else if (packageName.equals(
+                DefaultDialerManager.getDefaultDialerApplication(mContext))) {
             return STATE_DIALER;
         } else if (isCameraApp(packageName)) {
             return STATE_CAMERA;
         } else {
             return STATE_DEFAULT;
         }
-        // TODO: STATE_BENCHMARK, STATE_STREAMING
     }
 
     private boolean isCameraApp(String packageName) {

@@ -70,7 +70,7 @@
     <string name="thermal_dialer_desc">Light tuning for voice calls, with low heat and power use.</string>
     <string name="thermal_gaming_desc">Sustained performance for games, allowing higher temperatures.</string>
     <string name="thermal_navigation_desc">Balanced tuning for maps and turn-by-turn navigation.</string>
-    <string name="thermal_streaming_desc">Balanced tuning for long video and music streaming sessions.</string>
+    <string name="thermal_streaming_desc">Balanced tuning for video calls and streaming.</string>
     <string name="thermal_video_desc">Balanced tuning for watching videos.</string>
     <string name="thermal_search_hint">Search apps</string>
     <string name="thermal_search_hint_short">Search\u2026</string>

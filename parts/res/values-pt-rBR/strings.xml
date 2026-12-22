@@ -36,7 +36,7 @@
     <string name="thermal_dialer_desc">Prioriza o baixo consumo e reduz o aquecimento durante chamadas de voz.</string>
     <string name="thermal_gaming_desc">Mantém o desempenho em jogos, permitindo temperaturas mais altas.</string>
     <string name="thermal_navigation_desc">Equilibra o desempenho e o consumo durante o uso de mapas e rotas.</string>
-    <string name="thermal_streaming_desc">Equilibra o desempenho e o consumo durante sessões longas de vídeo ou música.</string>
+    <string name="thermal_streaming_desc">Equilibra o desempenho e o consumo em chamadas de vídeo e streaming.</string>
     <string name="thermal_video_desc">Equilibra o desempenho e o consumo enquanto você assiste a vídeos.</string>
     <string name="thermal_search_hint">Pesquisar apps</string>
     <string name="thermal_search_hint_short">Pesquisar\u2026</string>
