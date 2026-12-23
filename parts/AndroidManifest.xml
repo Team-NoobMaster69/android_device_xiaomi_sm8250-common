@@ -27,6 +27,7 @@
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
 
     <queries>
         <intent>
@@ -128,6 +129,30 @@
             <meta-data
                 android:name="com.android.settings.summary"
                 android:resource="@string/refresh_rate_summary" />
+        </activity>
+
+        <activity
+            android:name=".display.DisplaySettingsActivity"
+            android:exported="false"
+            android:label="@string/hbm_mode_title"
+            android:theme="@style/Theme.XiaomiParts">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.display" />
+            <!-- Keep it at the end of the last group -->
+            <meta-data
+                android:name="com.android.settings.group_key"
+                android:value="category_other" />
+            <meta-data
+                android:name="com.android.settings.order"
+                android:value="1000" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/hbm_settings_summary" />
         </activity>
 
         <activity

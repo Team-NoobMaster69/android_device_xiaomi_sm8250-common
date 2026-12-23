@@ -153,6 +153,8 @@ on boot
     #camera motor
     chmod 0777 /sys/class/drv8846/ti-drv8846/debug
     chown system system /sys/class/backlight/panel0-backlight/brightness_clone
+    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm
+    chmod 0660 /sys/devices/platform/soc/soc:qcom,dsi-display-primary/hbm
     chmod 0664 /sys/class/power_supply/battery/dc_thermal_levels
     chmod 0664 /sys/class/thermal/thermal_message/sconfig
     chown system system /sys/class/thermal/thermal_message/sconfig
