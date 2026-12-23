@@ -17,6 +17,13 @@
     <string name="peak_refresh_rate_title">Taxa de atualização máxima</string>
     <string name="refresh_rate_value"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
 
+    <!-- High brightness mode -->
+    <string name="hbm_settings_summary">Brilho extra sob luz solar direta</string>
+    <string name="hbm_mode_title">Modo de alto brilho</string>
+    <string name="hbm_mode_summary">Ultrapassa o máximo normal quando o brilho chega a 100%, para melhor visibilidade sob luz solar direta. Consome mais energia.</string>
+    <string name="hbm_enable_summary_not_supported">O kernel atual não é compatível com o modo de alto brilho</string>
+    <string name="display_brightness_title">Brilho da tela</string>
+
     <!-- Perfis térmicos -->
     <string name="thermal_title">Perfis térmicos</string>
     <string name="thermal_summary">Ajuste o perfil térmico de cada app</string>
@@ -76,4 +83,5 @@
 
     <!-- Páginas em Compose -->
     <string name="parts_back">Voltar</string>
+    <string name="parts_apply_failed">Não foi possível aplicar esta configuração. Tente novamente.</string>
 </resources>

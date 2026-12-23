@@ -28,6 +28,13 @@
     <string name="peak_refresh_rate_title">Maximum refresh rate</string>
     <string name="refresh_rate_value"><xliff:g id="refresh_rate" example="120">%1$d</xliff:g> Hz</string>
 
+    <!-- High brightness mode -->
+    <string name="hbm_settings_summary">Extra brightness in direct sunlight</string>
+    <string name="hbm_mode_title">High brightness mode</string>
+    <string name="hbm_mode_summary">Go beyond the normal maximum when the brightness reaches 100%, for better visibility in direct sunlight. Uses more power.</string>
+    <string name="hbm_enable_summary_not_supported">High brightness mode is not supported by the current kernel</string>
+    <string name="display_brightness_title">Screen brightness</string>
+
     <!-- Popup camera settings -->
     <string name="popup_led_title">Camera LED</string>
     <string name="popup_led_summary">Show LED light when the front camera appears and retracts</string>
@@ -110,4 +117,5 @@
 
     <!-- Compose pages -->
     <string name="parts_back">Back</string>
+    <string name="parts_apply_failed">Could not apply this setting. Please try again.</string>
 </resources>
