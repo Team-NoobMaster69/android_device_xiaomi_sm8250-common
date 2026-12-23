@@ -14,3 +14,6 @@ set_prop(vendor_init, vendor_fingerprint_prop)
 
 # Set permissions on the battery bypass control.
 allow vendor_init vendor_sysfs_battery_bypass:file { getattr setattr };
+
+# Set permissions on the panel HBM control.
+allow vendor_init vendor_sysfs_hbm:file { getattr setattr };

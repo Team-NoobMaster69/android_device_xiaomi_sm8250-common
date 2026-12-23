@@ -5,3 +5,4 @@ hal_attribute_lineage(motor)
 attribute devicesettings_charging;
 attribute devicesettings_gamebar;
 attribute devicesettings_battery_bypass;
+attribute devicesettings_hbm;

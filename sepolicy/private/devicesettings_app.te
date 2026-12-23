@@ -39,3 +39,6 @@ typeattribute devicesettings_app devicesettings_charging;
 
 # Allow access to the alioth battery bypass control through vendor policy.
 typeattribute devicesettings_app devicesettings_battery_bypass;
+
+# Allow access to the panel HBM control through vendor policy.
+typeattribute devicesettings_app devicesettings_hbm;

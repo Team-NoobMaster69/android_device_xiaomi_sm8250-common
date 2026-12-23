@@ -1,0 +1,1 @@
+allow devicesettings_hbm vendor_sysfs_hbm:file { getattr open read write };
