@@ -42,4 +42,11 @@
     <style name="Widget.Parts.SearchView" parent="@style/Widget.AppCompat.SearchView">
         <item name="searchHintIcon">@null</item>
     </style>
+
+    <!-- Window theme of the Compose pages, which draw everything else -->
+    <style name="Theme.XiaomiParts" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
 </resources>

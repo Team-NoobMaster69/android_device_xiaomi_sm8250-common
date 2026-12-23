@@ -73,4 +73,7 @@
     <string name="clear_speaker_title">Limpar alto-falante</string>
     <string name="clear_speaker_summary">Reproduzir um tom de limpeza por 30 segundos</string>
     <string name="clear_speaker_description">Reproduza o tom de limpeza com o alto-falante voltado para baixo. Se a poeira persistir, repita algumas vezes enquanto move o celular suavemente.\n\nDesconecte os fones de ouvido antes de começar.</string>
+
+    <!-- Páginas em Compose -->
+    <string name="parts_back">Voltar</string>
 </resources>
