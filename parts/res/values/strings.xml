@@ -107,4 +107,7 @@
     <string name="clear_speaker_title">Clear speaker</string>
     <string name="clear_speaker_summary">Play a 30-second speaker-cleaning tone</string>
     <string name="clear_speaker_description">Play the cleaning tone with the speaker facing down. For stubborn dust, repeat it a few times while gently moving the phone.\n\nDisconnect headphones before starting.</string>
+
+    <!-- Compose pages -->
+    <string name="parts_back">Back</string>
 </resources>

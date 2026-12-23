@@ -7,7 +7,10 @@
 android_app {
     name: "XiaomiParts",
 
-    srcs: ["src/**/*.java"],
+    srcs: [
+        "src/**/*.java",
+        "src/**/*.kt",
+    ],
     resource_dirs: ["res"],
     certificate: "platform",
     platform_apis: true,
@@ -15,6 +18,11 @@ android_app {
     privileged: true,
 
     static_libs: [
+        "androidx.activity_activity-compose",
+        "androidx.compose.material3_material3",
+        "androidx.compose.runtime_runtime",
+        "androidx.core_core-ktx",
+        "androidx.lifecycle_lifecycle-runtime-compose",
         "org.lineageos.settings.resources",
         "vendor.xiaomi.hardware.motor-V1.0-java",
     ],
