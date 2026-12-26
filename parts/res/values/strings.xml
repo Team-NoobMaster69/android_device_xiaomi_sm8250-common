@@ -104,11 +104,10 @@
     <string name="charge_bypass_summary">Pause battery charging while using a wall charger</string>
     <string name="charge_bypass_warning">The battery stops charging while this mode is active. Turn it off to resume charging.</string>
     <string name="charge_bypass_unavailable">Bypass charging is unavailable on this device</string>
-    <string name="charge_bypass_safety_failed">Cannot enable bypass charging: %1$s</string>
-    <string name="charge_bypass_ac_not_connected">connect a wall charger</string>
-    <string name="charge_bypass_temp_too_high">battery temperature is too high (%1$.1f °C)</string>
-    <string name="charge_bypass_level_too_low">battery level is too low (%1$d%%)</string>
-    <string name="charge_bypass_temp_unavailable">battery temperature is unavailable</string>
+    <string name="charge_bypass_ac_not_connected">Connect a wall charger</string>
+    <string name="charge_bypass_temp_too_high">Battery temperature is too high (%1$.1f °C)</string>
+    <string name="charge_bypass_level_too_low">Battery level is too low (%1$d%%)</string>
+    <string name="charge_bypass_temp_unavailable">Battery temperature is unavailable</string>
 
     <!-- Clear speaker -->
     <string name="clear_speaker_title">Clear speaker</string>
