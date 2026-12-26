@@ -83,9 +83,7 @@ public class BypassChargeTileService extends TileService {
 
                 if (!safetyCheck.isSafe()) {
                     mainHandler.post(() -> {
-                        Toast.makeText(this,
-                                getString(R.string.charge_bypass_safety_failed,
-                                        safetyCheck.getReason()),
+                        Toast.makeText(this, safetyCheck.getReason(),
                                 Toast.LENGTH_LONG).show();
                         updateTileUI(false);
                     });
@@ -94,12 +92,14 @@ public class BypassChargeTileService extends TileService {
 
                 chargeUtils.enableBypassCharge(true);
                 boolean enabled = chargeUtils.isBypassChargeEnabled();
+                BypassChargeProvider.notifyChanged(this);
                 mainHandler.post(() -> updateTileUI(enabled));
             });
         } else {
             executorService.execute(() -> {
                 chargeUtils.enableBypassCharge(false);
                 boolean enabled = chargeUtils.isBypassChargeEnabled();
+                BypassChargeProvider.notifyChanged(this);
                 mainHandler.post(() -> updateTileUI(enabled));
             });
         }
